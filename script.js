@@ -3,6 +3,24 @@
         let loadProgress = 0;
         const loaderPercentage = document.getElementById('loaderPercentage');
         const loader = document.getElementById('loader');
+        const paymentPopup = document.getElementById('paymentPopup');
+        const paymentPopupClose = document.getElementById('paymentPopupClose');
+        let paymentPopupTimer;
+
+        function showPaymentPopup() {
+            clearTimeout(paymentPopupTimer);
+            paymentPopup.classList.add('active');
+            paymentPopup.setAttribute('aria-hidden', 'false');
+            paymentPopupTimer = setTimeout(hidePaymentPopup, 2500);
+        }
+
+        function hidePaymentPopup() {
+            paymentPopup.classList.remove('active');
+            paymentPopup.setAttribute('aria-hidden', 'true');
+        }
+
+        paymentPopupClose.addEventListener('click', hidePaymentPopup);
+        setInterval(showPaymentPopup, 3000);
         
         const loadInterval = setInterval(() => {
             loadProgress += Math.random() * 20;
