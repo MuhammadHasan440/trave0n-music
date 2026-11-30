@@ -1,385 +1,358 @@
+document.documentElement.classList.add('js');
 
-        // Loader
-        let loadProgress = 0;
-        const loaderPercentage = document.getElementById('loaderPercentage');
-        const loader = document.getElementById('loader');
-        const paymentPopup = document.getElementById('paymentPopup');
-        const paymentPopupClose = document.getElementById('paymentPopupClose');
-        let paymentPopupTimer;
+const header = document.querySelector('.site-header');
+const menuToggle = document.querySelector('.menu-toggle');
+const navigationLinks = document.querySelector('.nav-links');
 
-        function showPaymentPopup() {
-            clearTimeout(paymentPopupTimer);
-            paymentPopup.classList.add('active');
-            paymentPopup.setAttribute('aria-hidden', 'false');
-            paymentPopupTimer = setTimeout(hidePaymentPopup, 2500);
-        }
+function updateHeader() {
+    header?.classList.toggle('is-scrolled', window.scrollY > 24);
+}
 
-        function hidePaymentPopup() {
-            paymentPopup.classList.remove('active');
-            paymentPopup.setAttribute('aria-hidden', 'true');
-        }
+function closeMenu() {
+    if (!menuToggle || !navigationLinks) return;
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Open menu');
+    navigationLinks.classList.remove('is-open');
+}
 
-        paymentPopupClose.addEventListener('click', hidePaymentPopup);
-        setInterval(showPaymentPopup, 3000);
-        
-        const loadInterval = setInterval(() => {
-            loadProgress += Math.random() * 20;
-            if (loadProgress >= 100) {
-                loadProgress = 100;
-                clearInterval(loadInterval);
-                setTimeout(() => {
-                    loader.classList.add('hidden');
-                    initAnimations();
-                }, 400);
-            }
-            loaderPercentage.textContent = Math.floor(loadProgress) + '%';
-        }, 150);
+if (header) {
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+}
 
-        // Custom Cursor (Desktop only)
-        if (window.matchMedia('(pointer: fine)').matches) {
-            const cursor = document.querySelector('.cursor');
-            const cursorDot = document.querySelector('.cursor-dot');
-            let mouseX = 0, mouseY = 0;
-            let cursorX = 0, cursorY = 0;
-            
-            document.addEventListener('mousemove', (e) => {
-                mouseX = e.clientX;
-                mouseY = e.clientY;
-                cursorDot.style.left = mouseX + 'px';
-                cursorDot.style.top = mouseY + 'px';
-            });
-            
-            function animateCursor() {
-                cursorX += (mouseX - cursorX) * 0.15;
-                cursorY += (mouseY - cursorY) * 0.15;
-                cursor.style.left = cursorX + 'px';
-                cursor.style.top = cursorY + 'px';
-                requestAnimationFrame(animateCursor);
-            }
-            animateCursor();
-            
-            document.querySelectorAll('a, button, .track-card, .tour-item').forEach(el => {
-                el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
-                el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
-            });
-        }
+if (menuToggle && navigationLinks) {
+    menuToggle.addEventListener('click', () => {
+        const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+        menuToggle.setAttribute('aria-expanded', String(!isExpanded));
+        menuToggle.setAttribute('aria-label', isExpanded ? 'Open menu' : 'Close menu');
+        navigationLinks.classList.toggle('is-open', !isExpanded);
+    });
 
-        // Navigation
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
+    navigationLinks.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeMenu();
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 900) closeMenu();
+    });
+}
+
+const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+document.querySelectorAll('.nav-link').forEach((link) => {
+    if (link.getAttribute('href') === currentPage) {
+        link.setAttribute('aria-current', 'page');
+    }
+});
+
+const revealElements = document.querySelectorAll('.reveal');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (reducedMotion || !('IntersectionObserver' in window)) {
+    revealElements.forEach((element) => element.classList.add('is-visible'));
+} else {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
             }
         });
+    }, { threshold: 0.12 });
 
-        // Mobile Menu
-        const menuToggle = document.getElementById('menuToggle');
-        const fullscreenMenu = document.getElementById('fullscreenMenu');
-        
-        menuToggle.addEventListener('click', () => {
-            menuToggle.classList.toggle('active');
-            fullscreenMenu.classList.toggle('active');
-            document.body.style.overflow = fullscreenMenu.classList.contains('active') ? 'hidden' : '';
+    revealElements.forEach((element) => revealObserver.observe(element));
+}
+
+const musicScroller = document.querySelector('.apple-music-scroll');
+const musicScrollButtons = [...document.querySelectorAll('.music-scroll-arrow')];
+
+if (musicScroller && musicScrollButtons.length) {
+    const updateMusicScrollButtons = () => {
+        const maxScroll = musicScroller.scrollWidth - musicScroller.clientWidth;
+        musicScrollButtons.forEach((button) => {
+            const direction = Number(button.dataset.direction);
+            button.disabled = direction < 0
+                ? musicScroller.scrollLeft <= 5
+                : musicScroller.scrollLeft >= maxScroll - 5;
         });
-        
-        document.querySelectorAll('.fullscreen-menu-link').forEach(link => {
-            link.addEventListener('click', () => {
-                menuToggle.classList.remove('active');
-                fullscreenMenu.classList.remove('active');
-                document.body.style.overflow = '';
+    };
+
+    musicScrollButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+            const firstRelease = musicScroller.querySelector('.apple-music-embed');
+            const gap = Number.parseFloat(getComputedStyle(musicScroller).gap) || 0;
+            const distance = (firstRelease?.getBoundingClientRect().width || musicScroller.clientWidth) + gap;
+            musicScroller.scrollBy({
+                left: Number(button.dataset.direction) * distance,
+                behavior: reducedMotion ? 'auto' : 'smooth'
             });
         });
+    });
 
-        // Scroll Animations
-        function initAnimations() {
-            const reveals = document.querySelectorAll('.reveal');
-            
-            const revealOnScroll = () => {
-                reveals.forEach(element => {
-                    const windowHeight = window.innerHeight;
-                    const elementTop = element.getBoundingClientRect().top;
-                    const elementVisible = 100;
-                    
-                    if (elementTop < windowHeight - elementVisible) {
-                        element.classList.add('active');
-                    }
-                });
-            };
-            
-            window.addEventListener('scroll', revealOnScroll);
-            revealOnScroll();
-            
-            animateStats();
+    musicScroller.addEventListener('scroll', updateMusicScrollButtons, { passive: true });
+    window.addEventListener('resize', updateMusicScrollButtons);
+    updateMusicScrollButtons();
+}
+
+function formatTime(seconds) {
+    const minutes = Math.floor(seconds / 60);
+    const remainder = Math.floor(seconds % 60);
+    return `${minutes}:${String(remainder).padStart(2, '0')}`;
+}
+
+const musicPlayer = document.querySelector('.music-player');
+const playerTitle = document.querySelector('[data-player-title]');
+const playerArtist = document.querySelector('[data-player-artist]');
+const playerArtwork = document.querySelector('[data-player-artwork]');
+const playerToggle = document.querySelector('[data-player-toggle]');
+const playerClose = document.querySelector('[data-player-close]');
+const playerRange = document.querySelector('[data-player-range]');
+const playerCurrentTime = document.querySelector('[data-player-current]');
+const playerDuration = document.querySelector('[data-player-duration]');
+const playerTracks = [...document.querySelectorAll('[data-player-track]')];
+let activeTrackIndex = -1;
+let elapsedSeconds = 0;
+let playbackTimer;
+let isPlaying = false;
+
+function updatePlayerToggle() {
+    if (!playerToggle) return;
+    playerToggle.textContent = isPlaying ? 'Pause' : 'Play';
+    playerToggle.setAttribute('aria-label', isPlaying ? 'Pause preview' : 'Play preview');
+}
+
+function startPlayerTimer() {
+    if (activeTrackIndex < 0 || !playerRange) return;
+    const duration = Number(playerRange.max) || 180;
+    isPlaying = true;
+    updatePlayerToggle();
+    window.clearInterval(playbackTimer);
+    playbackTimer = window.setInterval(() => {
+        elapsedSeconds = Math.min(elapsedSeconds + 1, duration);
+        playerRange.value = String(elapsedSeconds);
+        playerRange.style.setProperty('--progress', `${(elapsedSeconds / duration) * 100}%`);
+        if (playerCurrentTime) playerCurrentTime.textContent = formatTime(elapsedSeconds);
+        if (elapsedSeconds >= duration) pausePlayer();
+    }, 1000);
+}
+
+function pausePlayer() {
+    isPlaying = false;
+    window.clearInterval(playbackTimer);
+    updatePlayerToggle();
+}
+
+function playTrack(index) {
+    const track = playerTracks[index];
+    if (!track || !musicPlayer) return;
+
+    activeTrackIndex = index;
+    elapsedSeconds = 0;
+    const duration = Number(track.dataset.duration) || 180;
+    if (playerTitle) playerTitle.textContent = track.dataset.title || 'TRAVEON';
+    if (playerArtist) playerArtist.textContent = 'TRAVEON';
+    if (playerDuration) playerDuration.textContent = formatTime(duration);
+    if (playerRange) {
+        playerRange.max = String(duration);
+        playerRange.value = '0';
+    }
+    if (playerCurrentTime) playerCurrentTime.textContent = '0:00';
+    if (playerArtwork && track.dataset.artwork) {
+        playerArtwork.src = track.dataset.artwork;
+        playerArtwork.alt = `${track.dataset.title || 'TRAVEON'} artwork`;
+    }
+
+    musicPlayer.classList.add('is-active');
+    document.body.classList.add('player-visible');
+    startPlayerTimer();
+}
+
+playerTracks.forEach((track, index) => {
+    track.addEventListener('click', () => playTrack(index));
+});
+
+if (playerToggle) {
+    playerToggle.addEventListener('click', () => {
+        if (activeTrackIndex < 0) return;
+        if (isPlaying) {
+            pausePlayer();
+            return;
         }
+        startPlayerTimer();
+    });
+}
 
-        function animateStats() {
-            const stats = document.querySelectorAll('.stat-value[data-count]');
-            
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const target = entry.target;
-                        const count = parseInt(target.getAttribute('data-count'));
-                        const suffix = target.nextElementSibling.textContent.includes('M') ? 'M+' : 
-                                      target.nextElementSibling.textContent.includes('K') ? 'K+' : '+';
-                        let current = 0;
-                        const increment = count / 40;
-                        const timer = setInterval(() => {
-                            current += increment;
-                            if (current >= count) {
-                                current = count;
-                                clearInterval(timer);
-                            }
-                            target.textContent = Math.floor(current) + suffix;
-                        }, 25);
-                        observer.unobserve(target);
-                    }
-                });
-            }, { threshold: 0.5 });
-            
-            stats.forEach(stat => observer.observe(stat));
-        }
+if (playerRange) {
+    playerRange.addEventListener('input', () => {
+        elapsedSeconds = Number(playerRange.value);
+        if (playerCurrentTime) playerCurrentTime.textContent = formatTime(elapsedSeconds);
+        const duration = Number(playerRange.max) || 1;
+        playerRange.style.setProperty('--progress', `${(elapsedSeconds / duration) * 100}%`);
+    });
+}
 
-        // Music Player
-        const tracks = {
-            'what-you-want': { title: 'WHAT YOU WANT', duration: 173, color: 'linear-gradient(135deg, #1a1a1a, #8B0000)' },
-            'good-4-each-other': { title: 'GOOD 4 EACH OTHER', duration: 195, color: 'linear-gradient(135deg, #0d0d0d, #ff0000)' },
-            'never': { title: 'NEVER', duration: 210, color: 'linear-gradient(135deg, #2d0000, #000000)' },
-            'black-boy': { title: 'BLACK BOY', duration: 240, color: 'linear-gradient(135deg, #1a0000, #4a0000)' }
-        };
-        
-        let currentTrack = null;
-        let isPlaying = false;
-        let progress = 0;
-        let progressInterval;
-        
-        const player = document.getElementById('musicPlayer');
-        const playerTitle = document.getElementById('playerTitle');
-        const playerArt = document.getElementById('playerArt');
-        const playBtn = document.getElementById('playBtn');
-        const progressFill = document.getElementById('progressFill');
-        const progressBar = document.getElementById('progressBar');
-        const currentTimeEl = document.getElementById('currentTime');
-        const totalTimeEl = document.getElementById('totalTime');
-        
-        function playTrack(trackId) {
-            const track = tracks[trackId];
-            if (!track) return;
-            
-            document.querySelectorAll('.track-card').forEach(card => {
-                card.classList.remove('playing');
-                card.style.borderColor = '';
-            });
-            
-            const currentCard = document.querySelector(`[data-track="${trackId}"]`);
-            if (currentCard) {
-                currentCard.classList.add('playing');
-                currentCard.style.borderColor = 'var(--primary)';
+if (playerClose && musicPlayer) {
+    playerClose.addEventListener('click', () => {
+        pausePlayer();
+        activeTrackIndex = -1;
+        musicPlayer.classList.remove('is-active');
+        document.body.classList.remove('player-visible');
+    });
+}
+
+const stats = document.querySelectorAll('[data-count]');
+if (stats.length && 'IntersectionObserver' in window) {
+    const statsObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const element = entry.target;
+            const rawValue = element.dataset.count || '';
+            const target = Number(rawValue);
+
+            if (!rawValue || rawValue.includes('[') || !Number.isFinite(target) || target <= 0) {
+                element.textContent = '—';
+                observer.unobserve(element);
+                return;
             }
-            
-            currentTrack = trackId;
-            playerTitle.textContent = track.title;
-            playerArt.innerHTML = `<div style="width: 100%; height: 100%; background: ${track.color};"></div>`;
-            totalTimeEl.textContent = formatTime(track.duration);
-            progress = 0;
-            
-            player.classList.add('active');
-            isPlaying = true;
-            updatePlayButton();
-            startProgress();
-        }
-        
-        function closePlayer() {
-            player.classList.remove('active');
-            isPlaying = false;
-            clearInterval(progressInterval);
-            updatePlayButton();
-            
-            document.querySelectorAll('.track-card').forEach(card => {
-                card.classList.remove('playing');
-                card.style.borderColor = '';
-            });
-            
-            currentTrack = null;
-        }
-        
-        function togglePlay() {
-            if (!currentTrack) return;
-            isPlaying = !isPlaying;
-            updatePlayButton();
-            if (isPlaying) {
-                startProgress();
-            } else {
-                clearInterval(progressInterval);
-            }
-        }
-        
-        function updatePlayButton() {
-            playBtn.innerHTML = isPlaying ? 
-                '<svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>' :
-                '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
-        }
-        
-        function startProgress() {
-            clearInterval(progressInterval);
-            progressInterval = setInterval(() => {
-                progress++;
-                const track = tracks[currentTrack];
-                if (progress >= track.duration) {
-                    nextTrack();
-                    return;
+
+            const suffix = element.dataset.suffix || '';
+            const start = performance.now();
+            const duration = 1000;
+            const animate = (now) => {
+                const progress = Math.min((now - start) / duration, 1);
+                element.textContent = `${Math.floor(target * progress).toLocaleString()}${suffix}`;
+                if (progress < 1 && !reducedMotion) {
+                    window.requestAnimationFrame(animate);
+                } else {
+                    element.textContent = `${target.toLocaleString()}${suffix}`;
                 }
-                updateProgress();
-            }, 1000);
-        }
-        
-        function updateProgress() {
-            const track = tracks[currentTrack];
-            const percent = (progress / track.duration) * 100;
-            progressFill.style.width = percent + '%';
-            currentTimeEl.textContent = formatTime(progress);
-        }
-        
-        function seek(event) {
-            if (!currentTrack) return;
-            const rect = progressBar.getBoundingClientRect();
-            const clientX = event.touches ? event.touches[0].clientX : event.clientX;
-            const percent = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-            const track = tracks[currentTrack];
-            progress = Math.floor(percent * track.duration);
-            updateProgress();
-        }
-        
-        let isDragging = false;
-        
-        progressBar.addEventListener('touchstart', (e) => {
-            isDragging = true;
-            seek(e);
-        }, { passive: true });
-        
-        progressBar.addEventListener('touchmove', (e) => {
-            if (isDragging) seek(e);
-        }, { passive: true });
-        
-        progressBar.addEventListener('touchend', () => {
-            isDragging = false;
-        });
-        
-        function previousTrack() {
-            if (!currentTrack) return;
-            const trackIds = Object.keys(tracks);
-            const currentIndex = trackIds.indexOf(currentTrack);
-            const prevIndex = currentIndex > 0 ? currentIndex - 1 : trackIds.length - 1;
-            playTrack(trackIds[prevIndex]);
-        }
-        
-        function nextTrack() {
-            if (!currentTrack) return;
-            const trackIds = Object.keys(tracks);
-            const currentIndex = trackIds.indexOf(currentTrack);
-            const nextIndex = currentIndex < trackIds.length - 1 ? currentIndex + 1 : 0;
-            playTrack(trackIds[nextIndex]);
-        }
-        
-        function formatTime(seconds) {
-            const mins = Math.floor(seconds / 60);
-            const secs = seconds % 60;
-            return `${mins}:${secs.toString().padStart(2, '0')}`;
-        }
-        
-        function handleSubscribe(e) {
-            e.preventDefault();
-            const btn = e.target.querySelector('.newsletter-btn');
-            const originalText = btn.textContent;
-            btn.textContent = 'Subscribed!';
-            btn.style.background = 'var(--primary)';
-            setTimeout(() => {
-                btn.textContent = originalText;
-                btn.style.background = '';
-                e.target.reset();
-            }, 2000);
-        }
-
-        // Smooth scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        });
-
-        // Keyboard shortcuts
-        document.addEventListener('keydown', (e) => {
-            if (e.code === 'Space' && currentTrack) {
-                e.preventDefault();
-                togglePlay();
-            }
-            if (e.code === 'Escape' && player.classList.contains('active')) {
-                closePlayer();
-            }
-        });
-
-        const musicScroller = document.querySelector('.apple-music-scroll');
-        const musicScrollButtons = document.querySelectorAll('.music-scroll-arrow');
-
-        if (musicScroller && musicScrollButtons.length) {
-            const updateMusicScrollButtons = () => {
-                const maxScroll = musicScroller.scrollWidth - musicScroller.clientWidth;
-                musicScrollButtons.forEach(button => {
-                    const direction = Number(button.dataset.direction);
-                    button.disabled = direction < 0
-                        ? musicScroller.scrollLeft <= 1
-                        : musicScroller.scrollLeft >= maxScroll - 1;
-                });
             };
-
-            musicScrollButtons.forEach(button => {
-                button.addEventListener('click', () => {
-                    const firstEmbed = musicScroller.querySelector('.apple-music-embed');
-                    const gap = parseFloat(getComputedStyle(musicScroller).gap) || 0;
-                    const scrollDistance = firstEmbed.getBoundingClientRect().width + gap;
-                    musicScroller.scrollBy({
-                        left: Number(button.dataset.direction) * scrollDistance,
-                        behavior: 'smooth'
-                    });
-                });
-            });
-
-            musicScroller.addEventListener('scroll', updateMusicScrollButtons, { passive: true });
-            window.addEventListener('resize', updateMusicScrollButtons);
-            updateMusicScrollButtons();
-        }
-
-        document.querySelectorAll('[data-merch-product]').forEach(product => {
-            const featuredVideo = product.querySelector('.merch-featured-video');
-            const featuredImage = product.querySelector('.merch-featured-image');
-            const thumbnails = product.querySelectorAll('.merch-thumbnail');
-
-            thumbnails.forEach(thumbnail => {
-                thumbnail.addEventListener('click', () => {
-                    const showVideo = thumbnail.dataset.media === 'video';
-                    featuredVideo.hidden = !showVideo;
-                    featuredImage.hidden = showVideo;
-
-                    if (showVideo) {
-                        featuredVideo.load();
-                    } else {
-                        featuredVideo.pause();
-                        featuredImage.src = thumbnail.dataset.image;
-                        featuredImage.alt = thumbnail.dataset.alt;
-                    }
-
-                    thumbnails.forEach(option => {
-                        const isSelected = option === thumbnail;
-                        option.classList.toggle('is-active', isSelected);
-                        option.setAttribute('aria-pressed', String(isSelected));
-                    });
-                });
-            });
+            window.requestAnimationFrame(animate);
+            observer.unobserve(element);
         });
-  
+    }, { threshold: 0.45 });
+
+    stats.forEach((stat) => statsObserver.observe(stat));
+} else {
+    stats.forEach((stat) => {
+        if (!Number.isFinite(Number(stat.dataset.count)) || Number(stat.dataset.count) <= 0) {
+            stat.textContent = '—';
+        }
+    });
+}
+
+const upcomingShowsTargets = document.querySelectorAll('[data-upcoming-shows]');
+const shows = [
+    {
+        date: '2026-11-08',
+        venue: 'San Bernardino County Fairgrounds',
+        city: '[INSERT_CITY]',
+        time: '[INSERT_TIME]',
+        ticketUrl: '[TICKET_URL]'
+    },
+    {
+        date: '2026-11-14',
+        venue: 'San Bernardino County Fairgrounds',
+        city: '[INSERT_CITY]',
+        time: '[INSERT_TIME]',
+        ticketUrl: '[TICKET_URL]'
+    }
+];
+
+function renderUpcomingShows() {
+    if (!upcomingShowsTargets.length) return;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const upcoming = shows.filter((show) => {
+        const eventDate = new Date(`${show.date}T00:00:00`);
+        return eventDate >= today;
+    });
+
+    if (!upcoming.length) {
+        upcomingShowsTargets.forEach((target) => {
+            target.innerHTML = '<p class="empty-state">No upcoming shows, stay tuned.</p>';
+        });
+        return;
+    }
+
+    const upcomingMarkup = upcoming.map((show) => {
+        const date = new Date(`${show.date}T00:00:00`);
+        const month = new Intl.DateTimeFormat('en', { month: 'short' }).format(date);
+        const day = new Intl.DateTimeFormat('en', { day: '2-digit' }).format(date);
+        const year = date.getFullYear();
+        return `
+            <article class="show-card">
+                <time class="show-date" datetime="${show.date}">${month} ${day}<small>${year}</small></time>
+                <div class="show-details">
+                    <h3>TRAVEON Live</h3>
+                    <p>${show.venue} · ${show.city} · ${show.time}</p>
+                </div>
+                <a class="btn btn--secondary" href="${show.ticketUrl}" target="_blank" rel="noopener noreferrer">Get Tickets</a>
+            </article>
+        `;
+    }).join('');
+    upcomingShowsTargets.forEach((target) => {
+        target.innerHTML = upcomingMarkup;
+    });
+}
+
+renderUpcomingShows();
+
+const lightbox = document.querySelector('[data-lightbox]');
+const lightboxImage = lightbox?.querySelector('img');
+const lightboxClose = lightbox?.querySelector('[data-lightbox-close]');
+
+document.querySelectorAll('[data-lightbox-src]').forEach((button) => {
+    button.addEventListener('click', () => {
+        if (!lightbox || !lightboxImage) return;
+        lightboxImage.src = button.dataset.lightboxSrc;
+        lightboxImage.alt = button.dataset.lightboxAlt || 'Merchandise photo';
+        lightbox.showModal();
+    });
+});
+
+if (lightbox && lightboxClose) {
+    lightboxClose.addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        lightbox.close();
+    });
+    lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox) lightbox.close();
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && lightbox.open) {
+            event.preventDefault();
+            lightbox.close();
+        }
+    });
+}
+
+const contactForm = document.querySelector('[data-contact-form]');
+if (contactForm) {
+    contactForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (!contactForm.reportValidity()) return;
+
+        // TODO: Send this validated form to the configured contact endpoint.
+        const status = contactForm.querySelector('[data-form-status]');
+        if (status) {
+            status.textContent = 'Thanks — your message is ready. The contact form endpoint still needs to be connected.';
+        }
+        contactForm.reset();
+    });
+}
+
+const newsletterForm = document.querySelector('[data-newsletter-form]');
+if (newsletterForm) {
+    newsletterForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (!newsletterForm.reportValidity()) return;
+        const status = newsletterForm.querySelector('[data-form-status]');
+        if (status) status.textContent = 'Thanks for your interest. Newsletter signup is not connected yet.';
+        newsletterForm.reset();
+    });
+}

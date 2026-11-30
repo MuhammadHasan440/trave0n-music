@@ -1,517 +1,220 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en" data-page="home">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TRAVEON | Official Website</title>
-    <meta name="description" content="Official website of TraveOn - Music Artist, Producer, and Creator. Stream the latest tracks, watch music videos, and connect.">
-    
+    <meta name="description" content="Official website of TraveOn - music artist, producer, and creator based in California. Listen, watch, and follow the latest.">
+    <link rel="canonical" href="https://traveonmusic.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TRAVEON">
+    <meta property="og:title" content="TRAVEON | Official Website">
+    <meta property="og:description" content="Official website of TraveOn - music artist, producer, and creator based in California. Listen, watch, and follow the latest.">
+    <meta property="og:url" content="https://traveonmusic.com/">
+    <meta property="og:image" content="https://traveonmusic.com/images/Spiritual%20Gangsta_%20Halo%20of%20Ashes.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="TRAVEON | Official Website">
+    <meta name="twitter:description" content="Official website of TraveOn - music artist, producer, and creator based in California. Listen, watch, and follow the latest.">
+    <meta name="twitter:image" content="https://traveonmusic.com/images/Spiritual%20Gangsta_%20Halo%20of%20Ashes.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
-   <link rel="stylesheet" href="styles.css"> 
-   
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MusicGroup",
+  "name": "TRAVEON",
+  "url": "https://traveonmusic.com/",
+  "image": "https://traveonmusic.com/images/Spiritual%20Gangsta_%20Halo%20of%20Ashes.png",
+  "sameAs": ["https://tiktok.com/@traveonmusic", "https://youtube.com/@traveonmusic", "https://instagram.com/Traveon_music"]
+}
+</script>
 </head>
 <body>
-    <!-- Custom Cursor -->
-    <div class="cursor"></div>
-    <div class="cursor-dot"></div>
-    
-    <!-- Noise Overlay -->
-    <div class="noise"></div>
-    
-    <!-- Loader -->
-    <div class="loader" id="loader">
-        <div class="loader-text">TRAVEON</div>
-        <div class="loader-bar-container">
-            <div class="loader-bar"></div>
-        </div>
-        <div class="loader-percentage" id="loaderPercentage">0%</div>
-    </div>
-
-    <!-- Navigation -->
-    <nav class="nav" id="navbar">
-        <a href="#" class="nav-logo">TRAVEON</a>
-        <ul class="nav-links">
-            <li><a href="#music" class="nav-link">Music</a></li>
-            <li><a href="#videos" class="nav-link">Videos</a></li>
-            <li><a href="#featured" class="nav-link">Featured</a></li>
-            <li><a href="#shows" class="nav-link">Shows</a></li>
-            <li><a href="#about" class="nav-link">About</a></li>
-            <li><a href="#merch" class="nav-link">Merch</a></li>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+    <nav class="site-nav" aria-label="Main">
+        <a class="brand" href="index.html" aria-label="TRAVEON home">TRAVEON</a>
+        <ul class="nav-links" id="primary-navigation">
+            <li><a class="nav-link" data-nav href="music.html">Music</a></li>
+            <li><a class="nav-link" data-nav href="videos.html">Videos</a></li>
+            <li><a class="nav-link" data-nav href="featured.html">Featured</a></li>
+            <li><a class="nav-link" data-nav href="shows.html">Shows</a></li>
+            <li><a class="nav-link" data-nav href="about.html">About</a></li>
+            <li><a class="nav-link" data-nav href="merch.html">Merch</a></li>
         </ul>
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
+        <div class="nav-actions">
+            <div class="nav-socials" aria-label="Social media">
+    <a class="icon-link" href="https://tiktok.com/@traveonmusic" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+    </a>
+    <a class="icon-link" href="https://youtube.com/@traveonmusic" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+    </a>
+    <a class="icon-link" href="https://instagram.com/Traveon_music" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    </a></div>
+            <a class="btn btn--primary nav-listen" href="music.html">Listen Now</a>
+            <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-navigation">
+                <span></span><span></span>
+            </button>
+        </div>
     </nav>
+</header>
+<main id="main-content">
 
-    <!-- Fullscreen Menu -->
-    <div class="fullscreen-menu" id="fullscreenMenu">
-        <ul class="fullscreen-menu-links">
-            <li><a href="#music" class="fullscreen-menu-link">Music</a></li>
-            <li><a href="#videos" class="fullscreen-menu-link">Videos</a></li>
-            <li><a href="#featured" class="fullscreen-menu-link">Featured</a></li>
-            <li><a href="#shows" class="fullscreen-menu-link">Shows</a></li>
-            <li><a href="#about" class="fullscreen-menu-link">About</a></li>
-            <li><a href="#merch" class="fullscreen-menu-link">Merch</a></li>
-        </ul>
+<section class="hero" aria-labelledby="home-title">
+    <img class="hero-artwork" src="images/Spiritual%20Gangsta_%20Halo%20of%20Ashes.png" width="1600" height="1600" alt="Spiritual Gangsta: Halo of Ashes album artwork by TraveOn" fetchpriority="high">
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-content">
+        <span class="hero-badge">New Album Out Now</span>
+        <h1 class="hero-title" id="home-title">TRAVEON</h1>
+        <p class="hero-description">Raw stories. West Coast roots. A voice that stays true to where it started.</p>
+        <div class="hero-actions">
+            <a class="btn btn--primary" href="music.html">Listen Now <span aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn--secondary" href="videos.html">Watch Video</a>
+        </div>
     </div>
-
-    <!-- Hero Section - FULL IMAGE DISPLAY -->
-    <section class="hero">
-        <div class="hero-bg">
-            <img src="images/Spiritual%20Gangsta_%20Halo%20of%20Ashes.png" alt="Spiritual Gangsta: Halo of Ashes artwork by TraveOn" class="hero-bg-image" onerror="this.style.display='none'">
-        </div>
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-            <p class="hero-subtitle">New Album Out Now</p>
-            <h1 class="hero-title">
-                <span class="hero-title-text">TRAVEON</span>
-            </h1>
-            <div class="hero-cta">
-                <a class="btn btn-primary" href="#music">
-                    <span>Listen Now</span>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                    </svg>
-                </a>
-                <a href="#videos" class="btn btn-secondary">Watch Video</a>
-            </div>
-        </div>
-        <div class="scroll-indicator">
-            <span style="font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gray);">Scroll</span>
-            <div class="scroll-line"></div>
-        </div>
-    </section>
-
-    <!-- Marquee -->
-    <section class="marquee-section">
-        <div class="marquee">
-            <div class="marquee-content">
-                <span>WHAT YOU WANT</span> • GOOD 4 EACH OTHER • NEVER • BLACK BOY • <span>OUT NOW</span> • STREAM ON ALL PLATFORMS • 
-            </div>
-            <div class="marquee-content">
-                <span>WHAT YOU WANT</span> • GOOD 4 EACH OTHER • NEVER • BLACK BOY • <span>OUT NOW</span> • STREAM ON ALL PLATFORMS • 
-            </div>
-        </div>
-    </section>
-
-    <!-- Music Section -->
-    <section class="section" id="music">
-        <div class="section-header reveal">
-            <div>
-                <span class="section-label">Latest Releases</span>
-                <h2 class="section-title text-gradient">Discography</h2>
-            </div>
-            <a href="#" class="view-all">View All</a>
-        </div>
-        
-        <div class="apple-music-carousel">
-            <div class="apple-music-controls">
-                <button class="music-scroll-arrow" type="button" data-direction="-1" aria-label="Scroll songs left" title="Previous songs">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
-                </button>
-                <button class="music-scroll-arrow" type="button" data-direction="1" aria-label="Scroll songs right" title="Next songs">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
-                </button>
-            </div>
-            <div class="apple-music-scroll">
-        <div class="apple-music-embed reveal">
-            <iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="450" style="width:100%;max-width:660px;overflow:hidden;border-radius:10px;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/album/love-is-war-single/6776880837"></iframe>
-        </div>
-        <div class="apple-music-embed reveal">
-            <iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="450" style="width:100%;max-width:660px;overflow:hidden;border-radius:10px;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/album/long-way-home-single/1826668693"></iframe>
-            </div>
-        <div class="apple-music-embed reveal">
-            <iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="450" style="width:100%;max-width:660px;overflow:hidden;border-radius:10px;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/album/i-wish-that-i-had-you-feat-traveon-single/1774750253"></iframe>
-        </div>
-        <div class="apple-music-embed reveal">
-            <iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="450" style="width:100%;max-width:660px;overflow:hidden;border-radius:10px;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/album/let-it-go-single-feat-sixx-john-verbal-single/1755012696"></iframe>
-        </div>
-        <div class="apple-music-embed reveal">
-            <iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="450" style="width:100%;max-width:660px;overflow:hidden;border-radius:10px;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/album/wait-single/6776801438"></iframe>
-        </div>
-        <div class="apple-music-embed reveal">
-            <iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="450" style="width:100%;max-width:660px;overflow:hidden;border-radius:10px;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/album/amen-feat-traveon-single/1483717931"></iframe>
-        </div>
-        <div class="apple-music-embed reveal">
-            <iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="450" style="width:100%;max-width:660px;overflow:hidden;border-radius:10px;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/album/roll-another-one-single/1827220640"></iframe>
-        </div>
-        <div class="apple-music-embed reveal">
-            <iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="450" style="width:100%;max-width:660px;overflow:hidden;border-radius:10px;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/album/chess-single/1841785676"></iframe>
-        </div>
-        <div class="apple-music-embed reveal">
-            <iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="450" style="width:100%;max-width:660px;overflow:hidden;border-radius:10px;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/album/supreme-hustle-single/1834583333"></iframe>
-        </div>
-        <div class="apple-music-embed reveal">
-            <iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="450" style="width:100%;max-width:660px;overflow:hidden;border-radius:10px;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/album/my-brother-feat-precy-single/1841932367"></iframe>
-        </div>
-        <div class="apple-music-embed reveal">
-            <iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="450" style="width:100%;max-width:660px;overflow:hidden;border-radius:10px;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/album/lucci-single/1833340345"></iframe>
-        </div>
-        <div class="apple-music-embed reveal">
-            <iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="450" style="width:100%;max-width:660px;overflow:hidden;border-radius:10px;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/album/no-fear-single-feat-ghostface-killah-traveon-single/1756307616"></iframe>
-        </div>
-        <div class="apple-music-embed reveal">
-            <iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="450" style="width:100%;max-width:660px;overflow:hidden;border-radius:10px;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/album/woke-extended-version/1492173726"></iframe>
-        </div>
-        <div class="apple-music-embed reveal">
-            <iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="450" style="width:100%;max-width:660px;overflow:hidden;border-radius:10px;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/album/black-boy-single/1842157613"></iframe>
-        </div>
-        <div class="apple-music-embed reveal">
-            <iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="450" style="width:100%;max-width:660px;overflow:hidden;border-radius:10px;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/album/for-my-daughters-single/1844998528"></iframe>
-        </div>
-        <div class="apple-music-embed reveal">
-            <iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="450" style="width:100%;max-width:660px;overflow:hidden;border-radius:10px;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/album/style-free-single-feat-shawn-lett-single/1751621938"></iframe>
-        </div>
-        </div>
-    </section>
-
-    <!-- Bandcamp Section -->
-    <section class="section bandcamp-section" id="spiritual-gangsta">
-        <div class="bandcamp-section-container">
-            <div class="section-header reveal">
-                <div>
-                    <span class="section-label">Available on Bandcamp</span>
-                    <h2 class="section-title text-gradient">Spiritual Gangsta</h2>
-                </div>
-            </div>
-            <article class="bandcamp-track-card reveal">
-                <a class="bandcamp-artwork-link" href="https://traveon.bandcamp.com/track/spiritual-gangsta" target="_blank" rel="noopener noreferrer" aria-label="Open Spiritual Gangsta on Bandcamp">
-                    <img src="images/image12.png" alt="Spiritual Gangsta artwork by Traveon" loading="lazy">
-                </a>
-                <div class="bandcamp-track-info">
-                    <div>
-                        <h3>Spiritual Gangsta</h3>
-                        <p>Digital track by Traveon</p>
-                    </div>
-                    <a class="bandcamp-buy-link" href="https://traveon.bandcamp.com/track/spiritual-gangsta" target="_blank" rel="noopener noreferrer" aria-label="Buy Spiritual Gangsta on Bandcamp, starting at $1.99">
-                        <span>Buy on Bandcamp</span>
-                        <strong>$1.99+</strong>
-                    </a>
-                </div>
-            </article>
-        </div>
-    </section>
-
-    <!-- Video Section -->
-    <section class="section video-section" id="videos">
-        <div class="section-header reveal">
-            <div>
-                <span class="section-label">Visuals</span>
-                <h2 class="section-title">Latest Video</h2>
-            </div>
-        </div>
-        
-        <div class="video-container reveal">
-            <video controls playsinline preload="metadata" poster="images/image13.jpeg">
-                <source src="videos/Video_2.mp4" type="video/mp4">
-                Your browser does not support video playback.
-            </video>
-        </div>
-    </section>
-
-    <!-- Gallery Section -->
-    <section class="section gallery-section" id="gallery">
-        <div class="section-header reveal">
-            <div>
-                <span class="section-label">Behind The Music</span>
-                <h2 class="section-title text-gradient">Gallery</h2>
-            </div>
-        </div>
-
-        <div class="gallery-grid">
-            <a class="gallery-item reveal" href="images/image12.png" target="_blank" rel="noopener" aria-label="Open Spiritual Gangsta artwork">
-                <img src="images/image12.png" alt="Spiritual Gangsta artwork by TraveOn">
-            </a>
-            <a class="gallery-item reveal" href="images/image13.jpeg" target="_blank" rel="noopener" aria-label="Open photo of TraveOn at a live event">
-                <img src="images/image13.jpeg" alt="TraveOn at a live event under purple stage lights">
-            </a>
-            <a class="gallery-item reveal" href="images/image14.jpeg" target="_blank" rel="noopener" aria-label="Open backstage photo of TraveOn">
-                <img src="images/image14.jpeg" alt="TraveOn backstage at an outdoor event">
-            </a>
-            <a class="gallery-item reveal" href="images/image15.jpeg" target="_blank" rel="noopener" aria-label="Open photo of TraveOn with event guests">
-                <img src="images/image15.jpeg" alt="TraveOn with guests at an outdoor night event">
-            </a>
-            <a class="gallery-item reveal" href="images/image16.jpeg" target="_blank" rel="noopener" aria-label="Open group photo at a night event">
-                <img src="images/image16.jpeg" alt="Group photo at an outdoor night event">
-            </a>
-            <a class="gallery-item reveal" href="images/image17.jpeg" target="_blank" rel="noopener" aria-label="Open photo of TraveOn with friends">
-                <img src="images/image17.jpeg" alt="TraveOn with friends at a live event">
-            </a>
-            <a class="gallery-item reveal" href="images/image18.jpeg" target="_blank" rel="noopener" aria-label="Open group photo backstage">
-                <img src="images/image18.jpeg" alt="Group gathered backstage at an outdoor event">
-            </a>
-            <a class="gallery-item reveal" href="images/image19.jpeg" target="_blank" rel="noopener" aria-label="Open candid photo at a live event">
-                <img src="images/image19.jpeg" alt="Candid group photo under purple lights at a live event">
-            </a>
-        </div>
-    </section>
-
-    <!-- Featured Section -->
-    <section class="section featured-section" id="featured">
-        <div class="featured-container">
-            <div class="section-header reveal">
-                <div>
-                    <span class="section-label">Press & Recognition</span>
-                    <h2 class="section-title text-gradient">Featured</h2>
-                </div>
-            </div>
-
-            <div class="featured-list">
-                <article class="featured-item reveal">
-                    <img class="featured-thumbnail" src="images/traveon.webp" alt="TraveOn portrait">
-                    <div class="featured-copy">
-                        <span class="featured-badge">Featured</span>
-                        <h3>Traveon: West Coast Grit, Purpose, and a Voice for the Youth</h3>
-                    </div>
-                </article>
-                <article class="featured-item reveal">
-                    <div class="featured-thumbnail featured-art featured-art-attention" role="img" aria-label="Editorial artwork for ATTENTION by Rom Lawrell">
-                        <span>ATTENTION</span>
-                        <small>ROM LAWRELL</small>
-                    </div>
-                    <div class="featured-copy">
-                        <span class="featured-badge">Featured</span>
-                        <h3>Discover ‘ATTENTION’: Rom Lawrell’s Empowering Anthem</h3>
-                    </div>
-                </article>
-                <article class="featured-item reveal">
-                    <div class="featured-thumbnail featured-art featured-art-chicago" role="img" aria-label="Editorial artwork for Chicago’s creative scene">
-                        <span>CHI</span>
-                        <small>CREATIVE SCENE</small>
-                    </div>
-                    <div class="featured-copy">
-                        <span class="featured-badge">Featured</span>
-                        <h3>Cheerrio: From Struggles to Success in Chicago’s Creative Scene</h3>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- Shows Section -->
-    <section class="section" id="shows">
-        <div class="section-header reveal">
-            <div>
-                <span class="section-label">On Stage</span>
-                <h2 class="section-title text-gradient">Shows</h2>
-            </div>
-        </div>
-        
-        <div class="tour-list reveal">
-            <div class="tour-item">
-                <div class="tour-date">
-                    <span>NOV 08</span>
-                    <small class="show-year">2026</small>
-                </div>
-                <div>
-                    <div class="tour-city">TraveOn Live</div>
-                    <div class="tour-venue">San Bernardino County Fairgrounds</div>
-                </div>
-                <div class="tour-status">
-                    <span class="status-badge">Show</span>
-                </div>
-            </div>
-            
-            <div class="tour-item">
-                <div class="tour-date">
-                    <span>NOV 14</span>
-                    <small class="show-year">2026</small>
-                </div>
-                <div>
-                    <div class="tour-city">TraveOn Live</div>
-                    <div class="tour-venue">San Bernardino County Fairgrounds</div>
-                </div>
-                <div class="tour-status">
-                    <span class="status-badge">Show</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section - FIXED FULL IMAGE DISPLAY -->
-    <section class="section about-section" id="about">
-        <div class="about-container">
-            <div class="about-grid">
-                <div class="about-image-wrapper reveal">
-                    <div class="about-image">
-                        <img src="images/traveon.webp" alt="TraveOn Artist" onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:400px;background:linear-gradient(135deg,#2a0000,#000);display:flex;align-items:center;justify-content:center;font-family:Syncopate;color:rgba(255,255,255,0.2);letter-spacing:0.3em;\'>TRAVEON</div>'">
-                    </div>
-                    <div class="about-image-frame"></div>
-                </div>
-                
-                <div class="about-content reveal">
-                    <span class="section-label">The Story</span>
-                    <h2 class="section-title about-title">A voice found early</h2>
-                    <div class="about-text">
-                        <p>His music journey began when he was just 12 years old. At that age, most kids are still figuring themselves out — but Traveon had already found a voice. Inspired by Ice Cube and Mobb Deep, he was drawn to raw storytelling, sharp lyricism, and unapologetic truth. The way those artists painted vivid pictures of their environments resonated deeply with him. Their music wasn’t fantasy — it was testimony. And that’s the lane he gravitated toward.</p>
-                        <p>As he developed his sound, his influences expanded. Wu-Tang Clan’s gritty lyricism, Nas’ poetic storytelling, Nipsey Hussle’s entrepreneurial mindset, and Ghostface Killah’s authenticity all played roles in shaping his artistry. These weren’t just artists to him — they were blueprints. They showed him that real rap still mattered. That substance could coexist with success. That you could represent your roots and still elevate.</p>
-                    </div>
-                    
-                    <div class="stats">
-                        <div class="stat">
-                            <span class="stat-value" data-count="10">0</span>
-                            <span class="stat-label">M+ Streams</span>
-                        </div>
-                        <div class="stat">
-                            <span class="stat-value" data-count="500">0</span>
-                            <span class="stat-label">K Fans</span>
-                        </div>
-                        <div class="stat">
-                            <span class="stat-value" data-count="50">0</span>
-                            <span class="stat-label">Countries</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Merch Section -->
-    <section class="section merch-section" id="merch">
-        <div class="merch-container">
-            <div class="section-header reveal">
-                <div>
-                    <span class="section-label">Wear The Story</span>
-                    <h2 class="section-title text-gradient">Merch</h2>
-                </div>
-            </div>
-
-            <div class="merch-grid merch-grid-single">
-                <article class="merch-product reveal" data-merch-product>
-                    <div class="merch-gallery">
-                        <div class="merch-featured-media">
-                            <video class="merch-featured-video" controls playsinline preload="metadata" poster="images/merch/image7.jpeg">
-                                <source src="videos/Video_1.mp4" type="video/mp4">
-                                Your browser does not support video playback.
-                            </video>
-                            <img class="merch-featured-image" src="images/merch/image7.jpeg" alt="Spiritual Gangsta tie-dye and green tops" loading="lazy" decoding="async" hidden>
-                        </div>
-                        <div class="merch-thumbnails" aria-label="Spiritual Gangsta apparel photos">
-                            <button class="merch-thumbnail merch-video-thumbnail is-active" type="button" data-media="video" aria-label="Show merch video" aria-pressed="true"><img src="images/merch/image7.jpeg" alt="" loading="lazy"><span class="merch-video-thumbnail-icon" aria-hidden="true">&#9654;</span></button>
-                            <button class="merch-thumbnail" type="button" data-media="image" data-image="images/merch/image7.jpeg" data-alt="Spiritual Gangsta tie-dye and green tops" aria-label="Show apparel photo 1" aria-pressed="false"><img src="images/merch/image7.jpeg" alt="" loading="lazy"></button>
-                            <button class="merch-thumbnail" type="button" data-media="image" data-image="images/merch/image8.jpeg" data-alt="Close view of the Spiritual Gangsta tops" aria-label="Show apparel photo 2" aria-pressed="false"><img src="images/merch/image8.jpeg" alt="" loading="lazy"></button>
-                            <button class="merch-thumbnail" type="button" data-media="image" data-image="images/merch/image9.jpeg" data-alt="Spiritual Gangsta apparel displayed on hangers" aria-label="Show apparel photo 3" aria-pressed="false"><img src="images/merch/image9.jpeg" alt="" loading="lazy"></button>
-                            <button class="merch-thumbnail" type="button" data-media="image" data-image="images/merch/image10.jpeg" data-alt="Alternate view of the Spiritual Gangsta tops" aria-label="Show apparel photo 4" aria-pressed="false"><img src="images/merch/image10.jpeg" alt="" loading="lazy"></button>
-                            <button class="merch-thumbnail" type="button" data-media="image" data-image="images/merch/image11.jpeg" data-alt="Back view of the Spiritual Gangsta apparel" aria-label="Show apparel photo 5" aria-pressed="false"><img src="images/merch/image11.jpeg" alt="" loading="lazy"></button>
-                        </div>
-                    </div>
-                    <div class="merch-product-info">
-                        <span class="merch-product-label">Spiritual Gangsta</span>
-                        <h3 class="merch-product-title">Signature Tops</h3>
-                        <p class="merch-product-description">Tie-dye and deep-green pieces, shown from multiple angles.</p>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
+    <a class="scroll-cue" href="#latest-release">Scroll</a>
+</section>
+<section class="ticker" aria-label="Track names">
+    <div class="ticker-track">
+        <div class="ticker-group"><span>WHAT YOU WANT</span><span class="ticker-dot">&bull;</span><span>GOOD 4 EACH OTHER</span><span class="ticker-dot">&bull;</span><span>NEVER</span><span class="ticker-dot">&bull;</span><span>BLACK BOY</span><span class="ticker-dot">&bull;</span><span>OUT NOW</span><span class="ticker-dot">&bull;</span></div>
+        <div class="ticker-group" aria-hidden="true"><span>WHAT YOU WANT</span><span class="ticker-dot">&bull;</span><span>GOOD 4 EACH OTHER</span><span class="ticker-dot">&bull;</span><span>NEVER</span><span class="ticker-dot">&bull;</span><span>BLACK BOY</span><span class="ticker-dot">&bull;</span><span>OUT NOW</span><span class="ticker-dot">&bull;</span></div>
+    </div>
+</section>
+<section class="section" id="latest-release">
+    <div class="container">
+        <div class="section-heading reveal"><div><span class="eyebrow">Latest Release</span><h2 class="section-title text-gradient">The sound, front to back.</h2></div><a class="btn btn--text" href="music.html">Full discography <span aria-hidden="true">&rarr;</span></a></div>
+        <article class="release-feature reveal">
+            <div class="release-feature-art"><img src="images/Spiritual%20Gangsta_%20Halo%20of%20Ashes.png" width="1000" height="1000" alt="Spiritual Gangsta: Halo of Ashes album artwork by TraveOn" loading="lazy"></div>
+            <div class="release-feature-copy"><span class="eyebrow">TRAVEON - OUT NOW</span><h3>Spiritual Gangsta: Halo of Ashes</h3><p>A statement piece rooted in honest storytelling, hard-earned perspective, and the sound that shaped TraveOn.</p><a class="btn btn--primary" href="music.html">Explore the music</a></div>
+        </article>
+    </div>
+</section>
+<section class="section section--compact">
+    <div class="container">
+        <div class="section-heading reveal"><div><span class="eyebrow">Bandcamp feature</span><h2 class="section-title section-title--small">Spiritual Gangsta</h2></div></div>
+        <article class="release-feature reveal">
+            <a class="release-feature-art" href="https://traveon.bandcamp.com/track/spiritual-gangsta" target="_blank" rel="noopener noreferrer" aria-label="Open Spiritual Gangsta on Bandcamp"><img src="images/image12.png" width="1000" height="1000" alt="Spiritual Gangsta cover artwork by TraveOn" loading="lazy"></a>
+            <div class="release-feature-copy"><span class="eyebrow">Available on Bandcamp</span><h3>Spiritual Gangsta</h3><p>Digital track by Traveon.</p><a class="btn btn--primary" href="https://traveon.bandcamp.com/track/spiritual-gangsta" target="_blank" rel="noopener noreferrer">Buy on Bandcamp <strong>$1.99+</strong></a></div>
+        </article>
+    </div>
+</section>
+<section class="section">
+    <div class="container">
+        <div class="section-heading reveal"><div><span class="eyebrow">Latest visual</span><h2 class="section-title section-title--small">Watch TraveOn</h2></div><a class="btn btn--text" href="videos.html">More videos <span aria-hidden="true">&rarr;</span></a></div>
+        <article class="video-card reveal"><div class="video-frame"><video controls playsinline preload="metadata" poster="images/image13.jpeg" width="1280" height="720"><source src="videos/Video_2.mp4" type="video/mp4">Your browser does not support video playback.</video></div><div class="video-card-copy"><h3>Latest Video</h3><p>Watch the latest visual from TraveOn.</p></div></article>
+    </div>
+</section>
+<section class="section section--compact">
+    <div class="container story-layout">
+        <div class="artist-frame reveal"><img src="images/traveon.webp" width="800" height="1000" alt="Portrait of TraveOn" loading="lazy"></div>
+        <div class="story-copy reveal"><span class="eyebrow">The story</span><h2 class="section-title section-title--small">A voice found early.</h2><p>His music journey began when he was just 12 years old. At that age, most kids are still figuring themselves out - but Traveon had already found a voice. Inspired by Ice Cube and Mobb Deep, he was drawn to raw storytelling, sharp lyricism, and unapologetic truth. The way those artists painted vivid pictures of their environments resonated deeply with him. Their music wasn't fantasy - it was testimony. And that's the lane he gravitated toward.</p><div class="stats-grid" aria-label="Artist statistics">
+    <div class="stat-card"><span class="stat-value" data-count="[INSERT_STREAMS]">&mdash;</span><span class="stat-label">Streams</span></div>
+    <div class="stat-card"><span class="stat-value" data-count="[INSERT_FANS]">&mdash;</span><span class="stat-label">Fans</span></div>
+    <div class="stat-card"><span class="stat-value" data-count="[INSERT_COUNTRIES]">&mdash;</span><span class="stat-label">Countries</span></div>
+</div><a class="btn btn--text" href="about.html">Read the full story <span aria-hidden="true">&rarr;</span></a></div>
+    </div>
+</section>
+<section class="section section--compact">
+    <div class="container"><div class="section-heading reveal"><div><span class="eyebrow">Press & recognition</span><h2 class="section-title section-title--small">Featured</h2></div><a class="btn btn--text" href="featured.html">All features <span aria-hidden="true">&rarr;</span></a></div><div class="press-grid"><article class="press-card reveal">
+    <img class="press-image" src="images/traveon.webp" width="800" height="500" alt="Portrait of TraveOn" loading="lazy" decoding="async">
+    <div class="press-card-copy">
+        <span class="publication">[PUBLICATION_1]</span>
+        <h3>Traveon: West Coast Grit, Purpose, and a Voice for the Youth</h3>
+        <p>An editorial profile on Traveon's West Coast roots, purpose, and voice for the youth.</p>
+        <a class="btn btn--text" href="[ARTICLE_URL_1]" target="_blank" rel="noopener noreferrer">Read more <span aria-hidden="true">&rarr;</span></a>
+    </div>
+</article>
+<article class="press-card reveal">
+    <img class="press-image" src="images/image13.jpeg" width="800" height="500" alt="TraveOn at a live event under purple stage lights" loading="lazy" decoding="async">
+    <div class="press-card-copy">
+        <span class="publication">[PUBLICATION_2]</span>
+        <h3>Discover "ATTENTION": Rom Lawrell's Empowering Anthem</h3>
+        <p>A feature on Rom Lawrell's empowering anthem and the story behind "ATTENTION."</p>
+        <a class="btn btn--text" href="[ARTICLE_URL_2]" target="_blank" rel="noopener noreferrer">Read more <span aria-hidden="true">&rarr;</span></a>
+    </div>
+</article>
+<article class="press-card reveal">
+    <img class="press-image" src="images/image14.jpeg" width="800" height="500" alt="TraveOn backstage at an outdoor event" loading="lazy" decoding="async">
+    <div class="press-card-copy">
+        <span class="publication">[PUBLICATION_3]</span>
+        <h3>Cheerrio: From Struggles to Success in Chicago's Creative Scene</h3>
+        <p>A look at Cheerrio's path from struggle to success in Chicago's creative scene.</p>
+        <a class="btn btn--text" href="[ARTICLE_URL_3]" target="_blank" rel="noopener noreferrer">Read more <span aria-hidden="true">&rarr;</span></a>
+    </div>
+</article></div></div>
+</section>
+<section class="section section--compact">
+    <div class="container"><div class="section-heading reveal"><div><span class="eyebrow">On stage</span><h2 class="section-title section-title--small">Shows</h2></div><a class="btn btn--text" href="shows.html">All shows <span aria-hidden="true">&rarr;</span></a></div><div class="show-grid" data-upcoming-shows aria-live="polite"></div></div>
+</section>
+</main>
+<footer class="site-footer">
+    <div class="container">
         <div class="footer-grid">
             <div>
-                <span class="footer-brand">TRAVEON</span>
-                <p class="footer-desc">Official website of TraveOn. Music artist, producer, and creator based in California.</p>
-                <div class="social-links">
-                    <a href="https://tiktok.com/@traveonmusic" target="_blank" class="social-link" aria-label="TikTok">
-                        <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-                    </a>
-                    <a href="https://youtube.com/@traveonmusic" target="_blank" class="social-link" aria-label="YouTube">
-                        <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                    </a>
-                    <a href="https://instagram.com/Traveon_music" target="_blank" class="social-link" aria-label="Instagram">
-                        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                    </a>
-                </div>
+                <a class="footer-brand" href="index.html">TRAVEON</a>
+                <p class="footer-bio">Official website of TraveOn. Music artist, producer, and creator based in California.</p>
+                <div class="social-links" aria-label="Social media">
+    <a class="icon-link" href="https://tiktok.com/@traveonmusic" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+    </a>
+    <a class="icon-link" href="https://youtube.com/@traveonmusic" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+    </a>
+    <a class="icon-link" href="https://instagram.com/Traveon_music" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    </a></div>
             </div>
-            
             <div>
-                <h4 class="footer-title">Music</h4>
+                <h2 class="footer-title">Music</h2>
                 <ul class="footer-links">
-                    <li class="footer-link"><a href="#">Releases</a></li>
-                    <li class="footer-link"><a href="#">Videos</a></li>
-                    <li class="footer-link"><a href="#">Playlists</a></li>
+                    <li><a href="music.html">Releases</a></li>
+                    <li><a href="videos.html">Videos</a></li>
+                    <li><a href="music.html">Playlists</a></li>
                 </ul>
             </div>
-            
             <div>
-                <h4 class="footer-title">Connect</h4>
+                <h2 class="footer-title">Connect</h2>
                 <ul class="footer-links">
-                    <li class="footer-link"><a href="#shows">Shows</a></li>
-                    <li class="footer-link"><a href="#merch">Merch</a></li>
-                    <li class="footer-link"><a href="#">Contact</a></li>
+                    <li><a href="shows.html">Shows</a></li>
+                    <li><a href="merch.html">Merch</a></li>
+                    <li><a href="contact.html">Contact</a></li>
                 </ul>
             </div>
-            
             <div>
-                <h4 class="footer-title">Legal</h4>
+                <h2 class="footer-title">Legal</h2>
                 <ul class="footer-links">
-                    <li class="footer-link"><a href="#">Privacy</a></li>
-                    <li class="footer-link"><a href="#">Terms</a></li>
+                    <li><span class="footer-plain">Privacy</span></li>
+                    <li><span class="footer-plain">Terms</span></li>
                 </ul>
             </div>
         </div>
-        
         <div class="footer-bottom">
             <p>&copy; 2026 TraveOn Music. All Rights Reserved.</p>
-            <p style="font-family: 'Syncopate'; letter-spacing: 0.2em; font-size: 0.7rem; margin-top: 0.8rem;">TRAVEON</p>
-        </div>
-    </footer>
-
-    <!-- Fixed Music Player -->
-    <div class="music-player" id="musicPlayer">
-        <div class="player-container">
-            <div class="player-track">
-                <div class="player-art" id="playerArt">
-                    <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #1a1a1a, #8B0000);"></div>
-                </div>
-                <div class="player-info">
-                    <span class="player-title" id="playerTitle">Select a track</span>
-                    <span class="player-artist">TraveOn</span>
-                </div>
-            </div>
-            
-            <div class="player-controls">
-                <button class="player-btn" onclick="previousTrack()" aria-label="Previous">
-                    <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
-                </button>
-                <button class="player-btn play" onclick="togglePlay()" id="playBtn" aria-label="Play/Pause">
-                    <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                </button>
-                <button class="player-btn" onclick="nextTrack()" aria-label="Next">
-                    <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
-                </button>
-            </div>
-            
-            <div class="player-progress-section">
-                <span class="time" id="currentTime">0:00</span>
-                <div class="progress-bar" onclick="seek(event)" id="progressBar">
-                    <div class="progress-fill" id="progressFill"></div>
-                </div>
-                <span class="time" id="totalTime">0:00</span>
-            </div>
+            <p>TRAVEON</p>
         </div>
     </div>
-
-    <!-- Payment Pending Popup -->
-    <div class="payment-popup" id="paymentPopup" role="alert" aria-live="assertive" aria-hidden="true">
-        <div class="payment-popup-card">
-            <button class="payment-popup-close" id="paymentPopupClose" type="button" aria-label="Close">&times;</button>
-            <div class="payment-popup-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <path d="M12 7v6"></path>
-                    <circle cx="12" cy="16.5" r="1"></circle>
-                </svg>
-            </div>
-            <h2>Payment Pending</h2>
-            <p class="payment-popup-by">by Traveon</p>
+</footer>
+<aside class="music-player" aria-label="Music player">
+    <div class="player-inner">
+        <div class="player-track">
+            <img class="player-art" data-player-artwork src="images/image12.png" width="52" height="52" alt="TRAVEON artwork">
+            <div class="player-track-text"><strong data-player-title>TRAVEON</strong><span data-player-artist>Choose a track to open the player</span></div>
         </div>
+        <div class="player-controls">
+            <button class="player-control player-control--play" type="button" data-player-toggle aria-label="Play preview">Play</button>
+        </div>
+        <div class="player-progress">
+            <span data-player-current>0:00</span>
+            <input data-player-range type="range" min="0" max="180" value="0" step="1" aria-label="Track progress">
+            <span data-player-duration>3:00</span>
+        </div>
+        <button class="player-close" type="button" data-player-close aria-label="Close music player">&times;</button>
     </div>
-
-   <script src="script.js"></script>
+</aside>
+<script src="script.js" defer></script>
 </body>
 </html>
